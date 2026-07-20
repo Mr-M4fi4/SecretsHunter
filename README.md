@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="icons/icon128.png" width="96" height="96" alt="SecretsHunter icon">
+  <img src="https://addons.mozilla.org/user-media/addon_icons/3039/3039824-64.png?modified=832e7c2b" width="96" height="96" alt="SecretsHunter icon">
 </p>
 
-<h1 align="center">SecretsHunter</h1>
+<h1 align="center">Secrets Hunter</h1>
 
-<p align="center">Local-first browser reconnaissance for finding exposed secret candidates in authorized web applications.</p>
+<p align="center"><em>Local-first browser reconnaissance for finding exposed secret candidates in authorized web applications.</em></p>
 
 <p align="center">
   <a href="https://addons.mozilla.org/en-US/firefox/addon/secretshunter/"><img src="https://img.shields.io/badge/Firefox-Install%20from%20AMO-FF7139?logo=firefoxbrowser&logoColor=white" alt="Install SecretsHunter for Firefox"></a>
@@ -12,43 +12,40 @@
   <a href="https://github.com/Mr-M4fi4/SecretsHunter/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/release-v1.0.1-2ea44f" alt="SecretsHunter v1.0.1"></a>
 </p>
 
-SecretsHunter is a local-first Manifest V3 browser extension for finding candidate API keys, access tokens, credentials, and private-key material in authorized web applications and JavaScript assets.
+**SecretsHunter** is a local-first Manifest V3 browser extension designed to find candidate API keys, access tokens, credentials, and private-key material in authorized web applications and JavaScript assets. 
 
-A match is a **candidate**, not proof that a credential is valid or that a vulnerability exists. SecretsHunter never automatically uses, validates, or reports a credential.
+---
 
-## Installation
+### 🚀 Installation
 
-### Firefox
+## <img src="https://cdn.simpleicons.org/firefox/FF7139" width="24" height="24" align="absmiddle" alt="Firefox"> Firefox
 
-Install the approved add-on directly from Mozilla Add-ons:
+Install the approved add-on directly from Mozilla Add-ons (Requires Firefox 142+):
+**[Install SecretsHunter for Firefox](https://addons.mozilla.org/en-US/firefox/addon/secretshunter/)**
 
-[Install SecretsHunter for Firefox](https://addons.mozilla.org/en-US/firefox/addon/secretshunter/)
+## <img src="https://cdn.simpleicons.org/googlechrome/4285F4" width="24" height="24" align="absmiddle" alt="Chrome"> Chrome, Edge, and Brave
 
-Firefox 142 or newer is required for the current Firefox package.
+Chrome Web Store publication is pending. You can use SecretsHunter immediately as an unpacked extension (Requires Chrome 102+):
 
-### Chrome, Edge, and Brave
-
-Chrome Web Store publication is pending, but you can use SecretsHunter immediately as an unpacked extension:
-
-1. Open the browser's extension management page, such as `chrome://extensions`.
+1. Open your browser's extension management page (e.g., `chrome://extensions`).
 2. Enable **Developer mode**.
 3. Select **Load unpacked**.
-4. Choose the repository root containing `manifest.json`.
-5. Open SecretsHunter Settings and configure an authorized scope.
+4. Choose the repository root folder containing `manifest.json`.
+5. Open SecretsHunter **Settings** and configure an authorized scope.
 6. Open an authorized target and reload the page after saving the scope.
 
-Chrome 102 or newer is required. Edge and Brave use the Chromium extension platform, but each browser should be tested separately before distribution.
+---
 
-## First-time setup and scope
+## ⚙️ First-Time Setup & Scope
 
-SecretsHunter uses scoped mode by default. It does not receive permanent website access during installation.
+SecretsHunter uses scoped mode by default and does not receive permanent website access during installation.
 
 1. Open the toolbar popup on an authorized website.
 2. Choose the exact host or the root domain with its subdomains.
 3. Approve the requested host permission.
-4. Reload already-open pages after changing scope.
+4. Reload any already-open pages after changing your scope.
 
-Scope examples:
+### Scope Examples
 
 ```text
 # Exact host only
@@ -62,124 +59,98 @@ app.example.com
 api.example.com
 *.staging.example.com
 ```
+*Note: The deny list always takes precedence. Do not add assets outside the applicable security program's written scope.*
 
-The deny list always takes precedence. Do not add assets outside the applicable security program's written scope.
+---
 
-## Using the extension
+## <img src="https://addons.mozilla.org/user-media/addon_icons/3039/3039824-64.png?modified=832e7c2b" width="28" height="28" align="absmiddle" alt="SecretsHunter"> Using the Extension
 
 SecretsHunter scans page content, inline scripts, same-origin JavaScript bundles, direct JavaScript/JSON resources, and bounded text/JSON/JavaScript fetch/XHR responses.
 
-### Firefox users
-
-After installing from AMO:
-
-1. Pin SecretsHunter to the Firefox toolbar if desired.
+### Basic Workflow
+1. Pin SecretsHunter to your browser toolbar.
 2. Open an authorized target page and select the domain scope from the popup.
 3. Approve the requested host permission and reload the page.
-4. Use **Scan now** for an immediate scan or continue browsing to observe eligible resources.
+4. Click **Scan now** for an immediate scan, or continue browsing to observe eligible resources passively.
 5. Open **All findings** to review candidates in the dashboard.
 
-The Firefox build is fully local and declares no data collection. It uses the existing AMO add-on identity `secrets-hunter@local`.
+### Interface Features
 
-### Chrome, Edge, and Brave users
+| Interface | Features Included |
+| :--- | :--- |
+| **Toolbar Popup** | Current host & scope status, Scan-now action, New-finding count, Site export & clear actions, Link to dashboard. |
+| **Dashboard** | Provider/confidence/origin details, Search & status filters, Deduplication of observations, Masked JSON export, Session-only reveal, Individual or Clear-all deletion. |
 
-After loading the unpacked extension:
+> **Data Persistence:** Persistent findings contain only a fingerprint, masked search handle, sanitized source URL, timestamps, confidence, and review metadata. Complete values exist only in bounded browser-session memory and vanish when the session ends. Complete values are never exported.
 
-1. Open SecretsHunter Settings or the toolbar popup.
-2. Choose **Scoped domains only** and add only authorized hosts.
-3. Approve the browser's runtime host-permission prompt.
-4. Reload already-open target pages.
-5. Use the popup, dashboard, and **Scan now** action as described above.
+---
 
-The popup provides:
+## 🛡️ Responsible Security Research
 
-- Current host and scope status
-- Scan-now action
-- New-finding count
-- Site export and clear actions
-- Link to the full findings dashboard
+When using SecretsHunter, always adhere to these rules of engagement:
 
-The dashboard provides:
+1. **Strict Scoping:** Configure only assets explicitly listed in the program scope.
+2. **Assume Unconfirmed:** Treat every match as a candidate, not a confirmed vulnerability.
+3. **Safe Location:** Use the masked search handle or current-session reveal to locate the candidate.
+4. **No Destructive Action:** Follow the program's rules for non-destructive validation. Do not make destructive, write, billing, PII, or privilege-changing requests.
+5. **Proper Reporting:** Report only through the program's authorized channel.
 
-- Provider, confidence, origin, and source details
-- Search and confidence/status filters
-- Deduplication of repeated observations
-- Masked JSON export
-- Per-finding session-only reveal
-- Clear-all and individual deletion
+## 🔍 Optional Follow-Up Validation
+SecretsHunter is strictly for discovery. For authorized follow-up checks, see **[Secrets Validator](https://github.com/Mr-M4fi4/secrets-validator/)**, which helps researchers validate leaked API keys, JWTs, and tokens from the browser without backend logging.
 
-Persistent findings contain only a fingerprint, masked search handle, sanitized source URL, timestamps, confidence, and review metadata. Complete values are held only in bounded browser-session memory and disappear when the browser or extension session ends. Complete values are never exported.
+---
 
-## Responsible security research
+## 🔒 Privacy & Security Model
 
-1. Configure only assets explicitly listed in the program scope.
-2. Treat every match as unconfirmed.
-3. Use the masked search handle or current-session reveal to locate the candidate.
-4. Follow the program's rules for non-destructive validation.
-5. Do not make destructive, write, billing, PII, or privilege-changing requests.
-6. Report only through the program's authorized channel.
+SecretsHunter is built with strict isolation and local-only processing:
 
-## Optional follow-up validation
+* **Zero Egress:** No telemetry, cloud storage, backend, or remote code.
+* **No Auto-Calls:** No automatic provider API calls or validation requests.
+* **Least Privilege:** Optional host permissions requested only for selected scopes.
+* **Strict CSP:** Deny-by-default extension-page Content Security Policy.
+* **Execution Safety:** No `eval`, `new Function`, inline scripts, or HTML-string injection.
+* **Bounded Limits:** Restricted scan sizes, regex work, storage, and findings.
+* **Sanitized URLs:** Query strings, fragments, usernames, and passwords are removed from evidence URLs.
 
-SecretsHunter is intentionally discovery-focused. It does not automatically extract, use, or validate discovered values.
+For more details, read **[PRIVACY.md](PRIVACY.md)** for data handling and **[SECURITY.md](SECURITY.md)** for the threat model and reporting guidance.
 
-For authorized follow-up checks, see [Secrets Validator](https://github.com/Mr-M4fi4/secrets-validator/), which helps researchers validate leaked API keys, JWTs, and tokens from the browser without backend logging.
+---
 
-Only validate credentials and assets that are explicitly authorized by the applicable security program or system owner.
+## 💻 Development & Repository Layout
 
-## Privacy and security model
+The repository uses plain JavaScript, HTML, and CSS without bundlers, minifiers, transpilers, or template engines. 
 
-- No telemetry, cloud storage, backend, or remote code
-- No automatic provider API calls or validation requests
-- Optional host permissions requested only for selected scopes
-- Deny-by-default extension-page CSP
-- No `eval`, `new Function`, inline scripts, or HTML-string injection
-- Top-frame-only scanning
-- Bounded scan sizes, regex work, mutation handling, message ingress, notifications, storage, and findings
-- Sanitized evidence URLs with query strings, fragments, usernames, and passwords removed
-- Masked notifications and exports
-
-Read [PRIVACY.md](PRIVACY.md) for data handling and [SECURITY.md](SECURITY.md) for the threat model, controls, residual risks, and vulnerability-reporting process.
-
-## Development and verification
-
-The repository contains plain JavaScript, HTML, and CSS. It does not use a bundler, minifier, transpiler, or template engine.
-
-Run the tests from the repository root:
-
+To run tests from the repository root:
 ```powershell
 Get-ChildItem tests -Filter *.test.js | ForEach-Object { node $_.FullName }
 ```
 
-The Firefox build uses `manifest.firefox.json` as its source manifest and retains the AMO add-on ID `secrets-hunter@local`. For Firefox publication, package the shared runtime files with that manifest renamed to `manifest.json`.
+### File Structure
 
-## Repository layout
+| File / Directory | Purpose |
+| :--- | :--- |
+| `manifest.json` | Chrome/Chromium manifest |
+| `manifest.firefox.json` | Firefox manifest source |
+| `background.js` | Service-worker and background logic |
+| `content-script.js` | Isolated-world scanner |
+| `page-hook.js` | Bounded MAIN-world response observer |
+| `patterns.js` | Detection providers and scan engine |
+| `popup.*` | Toolbar popup UI and logic |
+| `dashboard.*` | Findings dashboard UI and logic |
+| `options.*` | Settings page UI and logic |
+| `tests/` | Security and behavior tests |
+| `icons/` | Extension icons |
 
-```text
-manifest.json             Chrome/Chromium manifest
-manifest.firefox.json     Firefox manifest source
-background.js              Service-worker/background logic
-content-script.js          Isolated-world scanner
-page-hook.js               Bounded MAIN-world response observer
-patterns.js                Detection providers and scan engine
-popup.*                    Toolbar popup
-dashboard.*               Findings dashboard
-options.*                 Settings page
-tests/                    Security and behavior tests
-icons/                    Extension icons
-PRIVACY.md                Privacy disclosure
-SECURITY.md               Threat model and reporting guidance
-LICENSE                   MIT license
-```
+---
 
-## Known limitations
+## ⚠️ Known Limitations
 
-- MAIN-world fetch/XHR hooks share a process with the target page and are for observation, not a security boundary.
-- Authorized pages can deliberately generate false candidate text; every result requires human review.
-- Source maps and cross-origin bundles are not automatically downloaded.
-- OS notification history can expose masked metadata to anyone with access to the browser profile.
-- No software can guarantee freedom from vulnerabilities. Review the code, permissions, release archive, and target scope before use.
+* MAIN-world fetch/XHR hooks share a process with the target page and act as observers, not a security boundary.
+* Authorized pages can deliberately generate false candidate text; human review is always required.
+* Source maps and cross-origin bundles are not automatically downloaded.
+* OS notification history can expose masked metadata to anyone with access to the browser profile.
+* No software can guarantee absolute freedom from vulnerabilities. Review the code, permissions, and target scope before use.
 
-## License
+---
 
-SecretsHunter is released under the [MIT License](LICENSE).
+MIT License — built for penetration testers, security researchers, and developers who need local-first browser reconnaissance to hunt down exposed credentials where they shouldn't be.
