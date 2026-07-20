@@ -14,6 +14,9 @@
 
 **SecretsHunter** is a local-first Manifest V3 browser extension designed to find candidate API keys, access tokens, credentials, and private-key material in authorized web applications and JavaScript assets. 
 
+<img width="1917" height="927" alt="Screenshot 2026-07-20 144148" src="https://github.com/user-attachments/assets/b4692aa7-79bc-463d-abc5-4130c41d654e" />
+
+
 ---
 
 ### 🚀 Installation
