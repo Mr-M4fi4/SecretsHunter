@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecretsHunter - Findings</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">LOCAL FINDINGS WORKSPACE</p>
+      <h1>SecretsHunter</h1>
+      <p class="subtitle">Candidates remain on this device. A match is not a confirmed vulnerability.</p>
+    </div>
+    <div class="header-actions">
+      <button id="refreshBtn">Refresh</button>
+      <button id="exportBtn" class="primary">Export masked JSON</button>
+      <button id="clearAllBtn" class="danger">Clear all</button>
+      <button id="settingsBtn">Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Finding summary">
+      <div><strong id="totalCount">0</strong><span>Total candidates</span></div>
+      <div><strong id="newCount">0</strong><span>Needs review</span></div>
+      <div><strong id="domainCount">0</strong><span>Origins</span></div>
+      <div><strong id="highCount">0</strong><span>High confidence</span></div>
+    </section>
+
+    <section class="filters">
+      <input id="searchInput" type="search" placeholder="Search provider, origin, masked value, or source URL" />
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option value="candidate">Candidate</option>
+        <option value="needs_review">Needs review</option>
+        <option value="likely_public_key">Likely public key</option>
+        <option value="validated">Validated</option>
+        <option value="false_positive">False positive</option>
+        <option value="reported">Reported</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <select id="confidenceFilter" aria-label="Filter by confidence">
+        <option value="0">All confidence levels</option>
+        <option value="70">70% and above</option>
+        <option value="85">85% and above</option>
+      </select>
+    </section>
+
+    <p class="session-notice">Persistent history and exports are masked. Use <strong>Reveal key</strong> on a finding captured during this browser session. Complete values disappear when the browser or extension session ends.</p>
+
+    <p id="resultSummary" class="result-summary"></p>
+    <section id="findingList" class="finding-list" aria-live="polite"></section>
+    <div id="emptyState" class="empty" hidden>No findings match these filters.</div>
+  </main>
+
+  <footer class="developer-credit">Built with <span aria-label="love">❤️</span> <a href="https://github.com/Mr-M4fi4" target="_blank" rel="noopener noreferrer">Mr-M4fi4</a></footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

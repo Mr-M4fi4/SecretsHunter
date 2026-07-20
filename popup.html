@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecretsHunter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>🛡️ SecretsHunter</h1>
+    <span class="count" id="count">0</span>
+  </header>
+
+  <section class="site-panel" aria-label="Current site scope">
+    <div class="site-heading">
+      <div>
+        <p class="eyebrow">Current site</p>
+        <h2 id="currentHost">Checking…</h2>
+      </div>
+      <span id="scopeChip" class="status-chip">Checking</span>
+    </div>
+    <p id="scopeCoverage">Reading scope and browser permission…</p>
+    <div id="activeScopes" class="active-scopes"></div>
+  </section>
+
+  <section id="scopePrompt" class="scope-prompt" hidden>
+    <h2>Add this site to scan scope</h2>
+    <p>SecretsHunter locally examines bounded page, script, and eligible network-response text. Masked findings persist; complete values remain only for this browser session and are never exported or transmitted.</p>
+    <div class="scope-actions">
+      <button id="exactScopeBtn"></button>
+      <button id="parentScopeBtn"></button>
+      <button id="dismissScopeBtn">Not now</button>
+    </div>
+    <div id="scopeStatus" class="scope-status" role="status"></div>
+  </section>
+
+  <div id="list"></div>
+
+  <footer>
+    <button id="scanBtn">Scan now</button>
+    <button id="dashboardBtn">All findings</button>
+    <button id="exportBtn">Export site</button>
+    <button id="clearBtn">Clear site</button>
+    <button id="optionsBtn">Settings</button>
+    <p class="developer-credit">Built with <span aria-label="love">❤️</span> <a href="https://github.com/Mr-M4fi4" target="_blank" rel="noopener noreferrer">Mr-M4fi4</a></p>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

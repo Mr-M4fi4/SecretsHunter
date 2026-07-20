@@ -1,0 +1,30 @@
+# Local/editor files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Dependencies and test/build output
+node_modules/
+coverage/
+dist/
+build/
+*.log
+
+# Browser profiles and generated packages
+test-profile/
+chrome-profile/
+firefox-profile/
+*.crx
+*.xpi
+*.zip
+*.pem
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.token

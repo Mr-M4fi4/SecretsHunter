@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SecretsHunter — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <h1>🛡️ SecretsHunter — Settings</h1>
+
+  <div class="row">
+    <label><input type="checkbox" id="enabled" /> Enable scanning</label>
+  </div>
+
+  <div class="row disclosure">
+    <strong>Before enabling website access</strong>
+    <p class="hint">On allowed hosts, SecretsHunter locally examines bounded website content, scripts, source URLs, and eligible text/JSON/JavaScript network responses. It stores masked candidate metadata locally for the configured retention period. Complete matches are never transmitted.</p>
+    <label><input type="checkbox" id="dataConsent" /> I understand and consent to this local processing for the hosts I grant.</label>
+  </div>
+
+  <div class="row">
+    <label for="scanMode">Where SecretsHunter may scan</label>
+    <select id="scanMode">
+      <option value="allowlist">Scoped domains only (recommended)</option>
+      <option value="all">All visited websites except the deny list</option>
+    </select>
+    <div class="hint">Scoped mode prevents the DOM, JavaScript, and network-response scanners from activating on other websites.</div>
+  </div>
+
+  <div class="row">
+    <label for="allowList">Allowed domains and subdomains (one per line)</label>
+    <textarea id="allowList" placeholder="app.example.com&#10;api.example.com&#10;*.staging.example.com"></textarea>
+    <div class="hint">An exact entry scans only that host. Use <code>*.example.com</code> to include the root domain and all of its subdomains. The deny list below always wins. Reload already-open target pages after changing scope.</div>
+  </div>
+
+  <div class="row">
+    <div class="hint"><strong>Permission model:</strong> host access is requested only when you save a scope. Removed hosts are revoked. SecretsHunter has no permanent website access at installation.</div>
+  </div>
+
+  <div class="row">
+    <label><input type="checkbox" id="notify" /> Notify me on high-confidence findings</label>
+  </div>
+
+  <div class="row">
+    <label for="threshold">High-confidence threshold (%)</label>
+    <input type="number" id="threshold" min="0" max="100" />
+  </div>
+
+  <div class="row">
+    <label for="notificationMode">Notification frequency for the same secret</label>
+    <select id="notificationMode">
+      <option value="once">Only once</option>
+      <option value="daily">At most once per day</option>
+      <option value="always">Every detected occurrence</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label for="retentionDays">Finding retention in days (0 = keep until deleted)</label>
+    <input type="number" id="retentionDays" min="0" max="3650" />
+  </div>
+
+  <div class="row">
+    <div class="hint"><strong>Data safety:</strong> only a one-way fingerprint, masked search handle, source URL without query parameters, and review metadata are retained on disk. Complete matches are held temporarily in protected browser-session memory so they can be revealed from a finding. They disappear on browser restart or extension reload/update/disable and are always excluded from exports.</div>
+  </div>
+
+  <div class="row">
+    <label for="denyList">Never scan these domains (one per line)</label>
+    <textarea id="denyList" placeholder="mybank.com&#10;internal.company.com"></textarea>
+    <div class="hint">Useful for excluding sites you don't want scanned at all, e.g. banking or internal tools.</div>
+  </div>
+
+  <button id="saveBtn">Save settings</button>
+  <span class="saved" id="savedMsg">Saved ✓</span>
+
+  <footer class="developer-credit">Built with <span aria-label="love">❤️</span> <a href="https://github.com/Mr-M4fi4" target="_blank" rel="noopener noreferrer">Mr-M4fi4</a></footer>
+
+  <script src="options.js"></script>
+</body>
+</html>
